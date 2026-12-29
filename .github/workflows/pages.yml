@@ -25,7 +25,9 @@ jobs:
       - name: Stage public files
         run: |
           mkdir -p _site
-          cp index.html favicon.svg key.asc allowed_signers CNAME _site/
+          cp index.html favicon.svg favicon-96x96.png apple-touch-icon.png \
+            icon-192.png icon-512.png og-image.jpg site.webmanifest \
+            key.asc allowed_signers CNAME _site/
           # Permanent per-key link. Rename when the key is rotated.
           cp key.asc _site/87AE690463DE69CFD1296961086E2A2CF6CD0CD5.asc
           # Stamp the footer with the commit this build came from.

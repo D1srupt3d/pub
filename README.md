@@ -28,6 +28,14 @@ gpg --verify file.sig file
 
 <liam@gamache.dev>
 
+## Site assets
+
+Edit search and social metadata in `index.html`. The Open Graph and X cards
+share the 1200 × 630 JPEG at `og-image.jpg`. The PNG icons use the D1 mark
+from `favicon.svg`, and `site.webmanifest` lists the home-screen icons.
+When adding or renaming a public file, update the staging list in
+`.github/workflows/pages.yml` so GitHub Pages serves it.
+
 ---
 
 Only public keys live here.
