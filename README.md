@@ -11,7 +11,7 @@ This repo serves a single static page at [pub.d1srupt3d.dev](https://pub.d1srupt
 ## Import
 
 ```bash
-curl -s https://pub.d1srupt3d.dev/key.asc | gpg --import
+curl -fsS https://pub.d1srupt3d.dev/key.asc | gpg --import
 ```
 
 ## Use

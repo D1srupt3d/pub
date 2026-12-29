@@ -44,104 +44,201 @@
   </script>
   <style>
     :root {
-      --bg: #0a0805;
-      --block: #050402;
-      --border: #3a2a10;
-      --fg: #d4d4d8;
-      --muted: #a1a1aa;
-      --amber: #ffb000;
-      --hot: #ff7a00;
-      --mono: ui-monospace, Menlo, Consolas, monospace;
+      color-scheme: dark;
+      --amber: #ffb32b;
+      --muted: #acacac;
+      --line: #313131;
+      --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--fg);
-      font: 16px/1.6 system-ui, sans-serif;
+    body { margin: 0; background: #101011; color: #f6f5f2; font: 16px/1.5 system-ui, sans-serif; }
+    header, main, footer { width: min(960px, 89%); margin: auto; }
+    header, footer, .row, .actions { display: flex; align-items: center; gap: 12px; }
+    header, footer, .row { justify-content: space-between; }
+    header { padding: 28px 0; border-bottom: 1px solid var(--line); }
+    a { color: var(--amber); text-underline-offset: 4px; }
+    a:hover { color: white; }
+    :focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+    .brand, .source, .button, button { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand { font: bold 19px var(--mono); color: white; letter-spacing: -.02em; }
+    .brand b { font-size: 24px; letter-spacing: -.15em; margin-right: 5px; }
+    b, .p, .fp, h1 span { color: var(--amber); }
+    .source, footer { color: var(--muted); font: 14px var(--mono); }
+    .hero { position: relative; isolation: isolate; padding: 66px 0 56px; }
+    .art {
+      position: absolute; z-index: -1; right: 0; top: 4%; height: 92%; width: 40%;
+      background: radial-gradient(ellipse, #ffae1312, transparent 68%);
     }
-    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
-    a { color: var(--amber); text-decoration: none; }
-    a:hover { color: var(--hot); }
-    :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
-    ::selection { background: var(--hot); color: #000; }
-
-    header { font-family: var(--mono); font-weight: 700; letter-spacing: .05em; margin-bottom: 4rem; }
-    .tag { font-family: var(--mono); font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); }
-    h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -.02em; margin: .5rem 0 1rem; color: #f4f4f5; }
-    .lede { font-size: 1.125rem; color: var(--muted); margin: 0 0 3rem; }
-
-    h2 {
-      font-family: var(--mono); font-size: .75rem; font-weight: 600;
-      letter-spacing: .1em; text-transform: uppercase; color: var(--amber);
-      margin: 2.5rem 0 .5rem;
+    .art::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(#eab66155 1px, transparent 1.2px) center / 14px 14px;
+      mask-image: radial-gradient(ellipse, black 32%, transparent 74%);
     }
-    p { margin: 0 0 .75rem; color: var(--muted); }
-    pre {
-      margin: 0; padding: 1rem; overflow-x: auto;
-      background: var(--block); border: 1px solid var(--border); border-radius: .5rem;
-      font: .875rem/1.6 var(--mono); color: #f4f4f5;
+    .art svg { position: relative; width: 100%; height: 100%; }
+    .label { font: 600 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
+    .hero .label { color: var(--amber); }
+    h1 { margin: 10px 0 14px; font-size: clamp(56px, 7.4vw, 88px); line-height: 1.06; letter-spacing: -.035em; }
+    p { color: var(--muted); }
+    .identity { font-size: 18px; margin: 0 0 31px; }
+    .identity a { color: inherit; text-decoration: none; }
+    .identity a:hover { text-decoration: underline; }
+    .identity span { margin: 0 8px; color: #676767; }
+    button, .button {
+      background: transparent; border: 1px solid #454545; border-radius: 8px; padding: 12px 18px;
+      font: 600 15px/1.4 system-ui, sans-serif; color: inherit; cursor: pointer;
     }
-    .p { color: var(--amber); }
-    .c { color: var(--muted); }
-    .fp { color: var(--amber); font-weight: 700; }
-
-    .key { font-size: .75rem; }
-
-    footer {
-      margin-top: 4rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
-      font-family: var(--mono); font-size: .75rem; color: var(--muted);
+    button:hover, .button:hover { background: #292929; }
+    .primary { background: var(--amber); border-color: var(--amber); color: #171107; }
+    .primary:hover { background: #ffc557; color: black; }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+    .panel, .command { border: 1px solid var(--line); background: #181819; border-radius: 14px; }
+    .panel { padding: 24px 28px; }
+    .panel h2 { margin: 0; }
+    .copy { padding: 7px 10px; color: #ccc; font: 13px var(--mono); gap: 7px; }
+    .copy .icon { width: 16px; height: 16px; }
+    #fingerprint { display: block; font: 600 clamp(16px, 2vw, 24px)/1.6 var(--mono); margin: 8px 0 20px; color: var(--amber); }
+    #fingerprint span { display: inline-block; }
+    #fingerprint span + span { margin-left: .55em; }
+    .dates { font: 13px/1.6 var(--mono); color: var(--muted); flex-wrap: wrap; gap: 4px 14px; }
+    #remaining { color: #ddd; }
+    .meter { height: 8px; margin-bottom: 13px; background: #393939; mask: repeating-linear-gradient(90deg, black 0 6px, transparent 6px 9px); }
+    .meter div { background: var(--amber); height: 100%; }
+    h2 { font-size: 28px; letter-spacing: -.02em; margin: 42px 0 18px; }
+    nav { display: flex; gap: 24px; margin-bottom: 16px; }
+    nav button { padding: 5px 0 8px; border: 0; border-radius: 0; border-bottom: 2px solid transparent; color: var(--muted); }
+    nav button[aria-pressed=true] { color: var(--amber); border-color: currentColor; }
+    nav button:hover { background: none; color: white; }
+    .command { display: flex; align-items: center; gap: 12px; padding: 16px 20px; }
+    pre { font: 14px/1.7 var(--mono); overflow: auto; margin: 0; }
+    .command pre { white-space: pre-wrap; overflow-wrap: anywhere; flex: 1; }
+    .command pre::before { content: "$ "; color: var(--amber); }
+    .guide { margin-bottom: 36px; }
+    .guide p, details p { font-size: 15px; overflow-wrap: anywhere; }
+    details { border-top: 1px solid var(--line); padding: 20px 0; }
+    summary { cursor: pointer; font-weight: 600; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; float: right; color: var(--amber); font: 20px var(--mono); }
+    details[open] summary::after { content: "−"; }
+    details pre { background: #090909; padding: 16px; border-radius: 8px; margin-top: 16px; }
+    .key { font-size: 12px; max-height: 28rem; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0 44px; flex-wrap: wrap; font-size: 12px; }
+    [hidden] { display: none; }
+    @media (max-width: 840px) {
+      #fingerprint span { display: block; }
+      #fingerprint span + span { margin: 0; }
+      .art { width: 35%; }
+    }
+    @media (max-width: 650px) {
+      header { padding: 18px 0; }
+      .hero { padding: 38px 0 32px; }
+      .art { top: 12px; right: -3%; width: 29%; height: 120px; }
+      h1 { font-size: clamp(35px, 11vw, 56px); }
+      .identity { font-size: 14px; margin-bottom: 24px; }
+      .identity span { margin: 0 3px; }
+      .actions { gap: 8px; }
+      .actions > * { padding: 11px 12px; font-size: 14px; gap: 6px; }
+      .panel, .command { padding: 16px; }
+      #fingerprint { font-size: min(3.85vw, 19px); margin: 12px 0 16px; }
+      .dates { font-size: clamp(10px, 3.1vw, 12px); gap: 4px; }
+      #remaining { width: 100%; order: 1; }
+      nav { gap: 16px; }
+      nav button { font-size: 14px; }
+      .command { align-items: flex-start; }
+      .command pre { font-size: 12px; }
+      .command .copy { padding: 8px; }
+      .command .copy span { position: absolute; width: 1px; overflow: hidden; }
+      .command .copy.feedback span { position: static; width: auto; }
+      h2 { font-size: 24px; margin-top: 32px; }
     }
   </style>
 </head>
 <body>
+  <header>
+    <a class="brand" href="https://d1srupt3d.dev"><b aria-hidden="true">&gt;_</b>d1srupt3d</a>
+    <a class="source" href="https://github.com/D1srupt3d/pub">Source ↗</a>
+  </header>
   <main>
-    <header><a href="https://d1srupt3d.dev">d1srupt3d</a></header>
+    <section class="hero">
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 76 64" fill="#ffb323" shape-rendering="crispEdges">
+          <path fill="#9e7334" d="M9 12h5v1H9zm2-2h1v5h-1zm52 38h5v1h-5zm2-2h1v5h-1z"/>
+          <defs>
+            <path id="key" fill-rule="evenodd" d="M45 9h12v2h4v2h2v4h2v12h-2v4h-2v2h-4v2H45v-2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v6h-6v-4h-2v2h-2v6H12v-9h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-5h2v-4h2v-2h3z M51 15v2h-2v6h2v2h6v-2h2v-6h-2v-2z"/>
+          </defs>
+          <use href="#key" y="1" fill="#813c06"/>
+          <use href="#key"/>
+          <path fill="#ffdc85" d="M45 9h12v2H45zm-3 2h3v2h-3zm-2 2h2v4h-2zm-2 4h2v5h-2zm-24 29h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2z"/>
+          <path fill="#da790b" d="M16 50h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v-2h2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2v2h-2z"/>
+        </svg>
+      </div>
+      <div class="label">OpenPGP / RSA 4096</div>
+      <h1>Public key<span>.</span></h1>
+      <p class="identity">Liam Gamache <span>/</span> <a href="mailto:liam@gamache.dev">liam@gamache.dev</a></p>
+      <div class="actions">
+        <a class="button primary" href="key.asc" download>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+          Download key
+        </a>
+        <a class="button" href="#public-key">View key</a>
+      </div>
+    </section>
 
-    <span class="tag">&gt; PGP</span>
-    <h1>Public Key</h1>
-    <p class="lede">The key I sign with and the one to encrypt to. Only public material lives here.</p>
+    <section class="panel">
+      <div class="row">
+        <h2 class="label">Fingerprint</h2>
+        <button class="copy" hidden>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>
+          <span aria-live="polite">Copy</span>
+        </button>
+      </div>
+      <code id="fingerprint"><span>87AE 6904 63DE 69CF D129</span> <span>6961 086E 2A2C F6CD 0CD5</span></code>
+      <div class="meter" hidden><div></div></div>
+      <div class="dates row">
+        <span>Created <time>2026-03-05</time></span>
+        <span id="remaining"></span>
+        <span>Expires <time>2028-03-04</time></span>
+      </div>
+    </section>
 
-    <h2>Fingerprint and lifetime</h2>
-    <p>Compare every group before you trust the key.</p>
+    <section class="guide">
+      <h2>Command line</h2>
+      <nav aria-label="Commands" hidden></nav>
+      <section>
+        <h3>Import</h3>
+        <div class="command"><pre>curl -fsS https://pub.d1srupt3d.dev/key.asc | gpg --import</pre></div>
+        <p>Compare the full fingerprint before trusting the key. <a href="87AE690463DE69CFD1296961086E2A2CF6CD0CD5.asc">Permanent key link ↗</a></p>
+      </section>
+      <section>
+        <h3>Encrypt</h3>
+        <div class="command"><pre>gpg --encrypt --armor --recipient liam@gamache.dev message.txt</pre></div>
+        <p>Replace message.txt with the file you want to encrypt for Liam.</p>
+      </section>
+      <section>
+        <h3>Verify</h3>
+        <div class="command"><pre>gpg --verify file.sig file</pre></div>
+        <p>Use the detached signature and its original file.</p>
+      </section>
+      <section>
+        <h3>SSH</h3>
+        <div class="command"><pre>curl -fsSO https://pub.d1srupt3d.dev/allowed_signers
+git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" log --show-signature</pre></div>
+        <p>Verify Git commits with my SSH key in <a href="allowed_signers">allowed_signers</a>.</p>
+        <p>Ed25519 · SHA256:eU/SnOPWrF7RHKL+2cZPpVcfEEUOG/v0q997ulg5qRg</p>
+      </section>
+    </section>
+
+    <details>
+      <summary>Key details and subkeys</summary>
     <pre><span class="p">❯</span> gpg --fingerprint liam@gamache.dev
 <span class="c">pub</span>   rsa4096 2026-03-05 [C] [expires: <span class="p">2028-03-04</span>]
       <span class="fp">87AE 6904 63DE 69CF D129  6961 086E 2A2C F6CD 0CD5</span>
 <span class="c">uid</span>           Liam Gamache &lt;liam@gamache.dev&gt;
 <span class="c">sub</span>   rsa4096 2026-03-05 [S] [expires: <span class="p">2028-03-03</span>]
 <span class="c">sub</span>   rsa4096 2026-03-05 [E] [expires: <span class="p">2028-03-03</span>]
-<span class="c">sub</span>   rsa4096 2026-03-05 [A] [expires: <span class="p">2028-03-03</span>]<span id="life"></span></pre>
-    <script>
-      // Live lifetime bar. Update both dates when the key is renewed.
-      const a = Date.parse('2026-03-05'), b = Date.parse('2028-03-04'), now = Date.now();
-      const f = Math.min(1, Math.max(0, (now - a) / (b - a)));
-      const n = Math.round(f * 30), days = Math.max(0, Math.ceil((b - now) / 864e5));
-      document.getElementById('life').innerHTML = '\n\n<span class="c"># lifetime</span>\n[<span class="p">' +
-        '#'.repeat(n) + '</span>' + '.'.repeat(30 - n) + '] ' + Math.round(f * 100) + '%  <span class="p">' +
-        (days ? days + ' days left' : 'expired') + '</span>';
-    </script>
-
-    <h2>Import</h2>
-    <p>Pulls <a href="key.asc">key.asc</a> straight into your keyring. This key also lives at a permanent per-key link, <a href="87AE690463DE69CFD1296961086E2A2CF6CD0CD5.asc">87AE6904…0CD5.asc</a>.</p>
-    <pre><span class="p">❯</span> curl -s https://pub.d1srupt3d.dev/key.asc | gpg --import</pre>
-
-    <h2>Use</h2>
-    <pre><span class="c"># encrypt a message to me</span>
-<span class="p">❯</span> gpg --encrypt --armor --recipient liam@gamache.dev message.txt
-
-<span class="c"># verify a signature from me</span>
-<span class="p">❯</span> gpg --verify file.sig file</pre>
-
-    <h2>SSH commit signing</h2>
-    <p>My git commits are signed with this SSH key, listed in <a href="allowed_signers">allowed_signers</a>.</p>
-    <pre><span class="c">ssh</span>   ed25519 <span class="fp">SHA256:eU/SnOPWrF7RHKL+2cZPpVcfEEUOG/v0q997ulg5qRg</span>
-
-<span class="c"># verify my commits in any repo</span>
-<span class="p">❯</span> curl -sO https://pub.d1srupt3d.dev/allowed_signers
-<span class="p">❯</span> git -c gpg.ssh.allowedSignersFile="$PWD/allowed_signers" log --show-signature</pre>
-
-    <h2>Public key block</h2>
-    <p>Same bytes as <a href="key.asc">key.asc</a>, inline for copy and paste.</p>
+<span class="c">sub</span>   rsa4096 2026-03-05 [A] [expires: <span class="p">2028-03-03</span>]</pre>
+    </details>
+    <details id="public-key">
+      <summary>Public key block</summary>
     <pre class="key">-----BEGIN PGP PUBLIC KEY BLOCK-----
 
 mQINBGmo4QgBEAC33xC/hsWl6b8tpgdPoKOGdFoQFdXaLUtT2Ok/ESWeuFeBSkeK
@@ -254,10 +351,77 @@ VnErbs9sz6A/RpK4q82gs0fnsbKxxPDGtYgXJw7UGsm+u/6nM7kz8VHmYAVbfzqy
 LLMx0wT/gaSVy+GSp80=
 =bvNF
 -----END PGP PUBLIC KEY BLOCK-----</pre>
-
-    <footer>
-      <a href="https://d1srupt3d.dev">liam gamache</a> · <a href="https://github.com/D1srupt3d/pub">source</a> · only public keys live here<!--build-->
-    </footer>
+    </details>
   </main>
+  <footer>
+    <a href="https://d1srupt3d.dev">Liam Gamache</a>
+    <span>Only public keys live here<!--build--></span>
+  </footer>
+  <script>
+    const [created, expires] = Array.from(document.querySelectorAll('time'), time => Date.parse(time.textContent));
+    const now = Date.now();
+    const elapsed = Math.max(0, Math.min(1, (now - created) / (expires - created)));
+    const meter = document.querySelector('.meter');
+    meter.firstElementChild.style.width = (elapsed * 100) + '%';
+    meter.hidden = false;
+    const days = Math.ceil((expires - now) / 86400000);
+    document.querySelector('#remaining').textContent = days > 0 ? days + (days === 1 ? ' day left' : ' days left') : 'Expired';
+
+    function revealKey() {
+      if (location.hash === '#public-key') document.querySelector('#public-key').open = true;
+    }
+    document.querySelector('a[href="#public-key"]').addEventListener('click', () => {
+      document.querySelector('#public-key').open = true;
+    });
+    window.addEventListener('hashchange', revealKey);
+    revealKey();
+
+    const nav = document.querySelector('nav');
+    const guides = document.querySelectorAll('.guide section');
+    guides.forEach((guide, index) => {
+      const heading = guide.querySelector('h3');
+      const button = document.createElement('button');
+      button.textContent = heading.textContent;
+      heading.hidden = true;
+      button.addEventListener('click', () => {
+        guides.forEach((item, i) => {
+          item.hidden = i !== index;
+          nav.children[i].setAttribute('aria-pressed', i === index);
+        });
+      });
+      nav.append(button);
+    });
+    nav.hidden = false;
+    nav.firstElementChild.click();
+
+    const copy = document.querySelector('.copy');
+    if (navigator.clipboard) {
+      function enableCopy(button, target) {
+        button.hidden = false;
+        const label = button.querySelector('span');
+        let reset;
+        button.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            label.textContent = 'Copied';
+          } catch {
+            label.textContent = 'Copy failed';
+          }
+          button.classList.add('feedback');
+          clearTimeout(reset);
+          reset = setTimeout(() => {
+            label.textContent = 'Copy';
+            button.classList.remove('feedback');
+          }, 1800);
+        });
+      }
+      enableCopy(copy, document.querySelector('#fingerprint'));
+      document.querySelectorAll('.command').forEach(command => {
+        const button = copy.cloneNode(true);
+        command.append(button);
+        enableCopy(button, command.querySelector('pre'));
+      });
+    }
+  </script>
 </body>
 </html>
